@@ -46,4 +46,4 @@ article p{margin:14px 0}
 
 #bg-code{position:fixed;inset:0;z-index:-2;opacity:.35}
 #bg-terminal{position:fixed;right:18px;bottom:18px;z-index:-1;font-family:ui-monospace,Menlo,monospace;font-size:12px;line-height:1.7;color:rgba(126,231,135,.5);pointer-events:none;text-align:left;min-width:260px}
-@media(max-width:700px){#bg-terminal{display:none}}
+@media(max-width:700px){#bg-terminal{font-size:10px;right:10px;bottom:10px;min-width:0;color:rgba(126,231,135,.65)}}
