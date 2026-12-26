@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="zh"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Welcome — Zihan Liu</title><link rel="stylesheet" href="../style.css?v=15"></head>
 <body><article id="gate">
 <a class="back" href="../index.html">← Back</a>
-<h1>🔒 这篇 blog 需要密码</h1>
-<p><input id="pw" type="password" placeholder="输入密码" style="padding:10px 14px;border-radius:8px;border:1px solid #30363d;background:#0d1117;color:#e6edf3;font-size:16px">
-<button id="go" style="padding:10px 18px;border-radius:8px;border:0;background:#238636;color:#fff;font-size:16px;cursor:pointer">解锁</button></p>
+<h1>🔒 This post is password protected</h1>
+<p><input id="pw" type="password" placeholder="Password" style="padding:10px 14px;border-radius:8px;border:1px solid #30363d;background:#0d1117;color:#e6edf3;font-size:16px">
+<button id="go" style="padding:10px 18px;border-radius:8px;border:0;background:#238636;color:#fff;font-size:16px;cursor:pointer">Unlock</button></p>
 <p id="err" style="color:#f85149"></p></article>
 <div id="content"></div>
 <script>
-const DATA="YjtSqp0VxyVtZYdBV2+UgaHnxwC02XSX9voVyTPvvf8rJXEGKaxeeZy6pMvA69MQQSOhpezKcAlTDnZn+iVlgsAMdmbEPnv8UZ0gzumVtZc3fNODn0c01bip3ML7nXC1OWXb0u84JiMdUMWjGGv4aKUKFglyicQaV/hKJlQHbg+eTapiO174CPOyc7vUweqeYT+hS1WGDbeJp6z2c2JcDu7N+nmxtAvANkrPr+PD3u3BcGzLIyRikwBwphI6llmV7BuYkitj0D1mFuY8rWNWkBYoDwu/Up5sG4Th0JvTYEivgOKiyS5HD/TegSamRPp4PXHPvVTXVI8URqimjLLYdcRl6Zud0NvLdvizPWpJLMzzjQd2mRjkUu9nDULIC65eJrZYZfniyA9cm2YwdDN5GbU/1sjYWWtBoyfTJGDbPzMnutHkY3tuK/sjMQ5JZbu4v6ludX0idX5VdxdvBBkD3wmvBrFEw/fdiLwfQT6yfLv6UU8i/M0dtgC1Mn52LBkA+hRW1hYUn0HrMs/GbiCswUW/Kf49w0LKbkJ/rBDb59C+Q3tYopynzScJ/2uicsyu2RCNTWeDPjjfknIiF682plhjnRqG2hCqPmilwUr7xqreRu/yTOlgCz/+ykGLjPjk+ITl+A2rEVfoGi6/QCem1y9Ol3nVC4swDsJ0b5YTSwnihO78Z1OEWhKfzGpiljGTluhFoWrvdBCv/943dmxPsy/QYl4R5rRd31aKyI84nXOrNjNv6JUbvfzXFHic2TGV";
+const DATA="VqNzCBNhwa01lzQ/5tJIJng6cre4ZEI7jCZWiC1x+RdZS4uJV7zK9lsR8FMfBaaFto+3aFl97+ztIMsUqPloNeyQCmbZBQU4+gtCjzggz+7+RRZvnkCJc+GS1QCc+w6r5XDn65nxBfCgWz3PdUNrJQ4tAeptpa9DQzG8XPCu/0+YQS7GEDSIuhsjd4/+8PfPGOhUBGP+Zblfgu5BCEQQQZP1YuMQlqpgUsfjeFbTT2IE57FmT4OSbtEePMq6tEpOuD4W7ng9tuBUaAwDpOVBai5c4FjGAEkkyrgLyKl/MK0rdoaKblfmVd4NPTJlbTlulLQkMjSkfWKcTNFS2EV7+WFz/TxMe9eC0o2bML7qwNxx+3s9/lRmI6GgR5CT4Lyij3M92JCFWRv8Iugk5GTGtrso3vda8yRYaS7PvL2zcXUQLlb3pEOJ9Q/Y4xZS2lD/k21J0mlRy/tvzgUuU1ccLuBAyflP3oTLemJynZuADWcF7iA3C9rXDQqWnevcHLmVORMRL1gPP7qC/KP0Og==";
 async function unlock(){
  const pw=document.getElementById('pw').value;
  try{
@@ -20,7 +20,7 @@ async function unlock(){
   const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv},key,ct);
   document.getElementById('gate').remove();
   document.getElementById('content').innerHTML=new TextDecoder().decode(pt);
- }catch(e){document.getElementById('err').textContent='密码不对，再试一次';}
+ }catch(e){document.getElementById('err').textContent='Wrong password, try again';}
 }
 document.getElementById('go').onclick=unlock;
 document.getElementById('pw').addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
