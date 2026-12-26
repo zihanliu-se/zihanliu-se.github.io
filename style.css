@@ -52,3 +52,12 @@ article p{margin:14px 0}
 
 .wave{display:inline-block;transform-origin:70% 70%;animation:wave 2.2s ease-in-out infinite}
 @keyframes wave{0%,60%,100%{transform:rotate(0)}10%{transform:rotate(14deg)}20%{transform:rotate(-8deg)}30%{transform:rotate(14deg)}40%{transform:rotate(-4deg)}50%{transform:rotate(10deg)}}
+
+.gate-card{max-width:380px;margin:14vh auto;background:rgba(22,27,34,.92);border:1px solid #30363d;border-radius:16px;padding:36px 32px;text-align:center;box-shadow:0 16px 40px rgba(0,0,0,.45)}
+.gate-card .lock{font-size:44px}
+.gate-card h1{font-size:22px;margin:12px 0 6px}
+.gate-card p{color:#8b949e;font-size:14px}
+.gate-card input{width:100%;box-sizing:border-box;padding:12px 14px;margin:16px 0 10px;border-radius:10px;border:1px solid #30363d;background:#0d1117;color:#e6edf3;font-size:16px;text-align:center;outline:none}
+.gate-card input:focus{border-color:#2f81f7}
+.gate-card button{width:100%;padding:12px;border-radius:10px;border:0;background:linear-gradient(135deg,#238636,#2ea043);color:#fff;font-size:16px;font-weight:600;cursor:pointer}
+.gate-card button:hover{filter:brightness(1.1)}
