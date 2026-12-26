@@ -5,9 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Zihan Liu — Software Engineer</title>
 <meta name="description" content="Zihan Liu, software engineer in Gothenburg, Sweden. C++, AI agents, LLM fine-tuning, automotive software.">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
+<canvas id="bg-code"></canvas>
+<div id="bg-terminal" aria-hidden="true"></div>
 <header class="nav">
   <a class="logo" href="#">Zihan Liu</a>
   <nav>
@@ -98,5 +100,24 @@
   <a href="https://github.com/zihanliu-se" target="_blank" rel="noopener">github.com/zihanliu-se</a></p>
   <p class="langs">中文母语 · English fluent · Deutsch A2 · Svenska (learning)</p>
 </footer>
+<script>
+(function(){
+ const c=document.getElementById('bg-code'),x=c.getContext('2d');
+ let w,h2,cols,drops;
+ const chars='01{}[]();=<>+-*/_abcdefXYZ$#';
+ function resize(){w=c.width=innerWidth;h2=c.height=innerHeight;cols=Math.floor(w/16);drops=Array.from({length:cols},()=>Math.random()*-60)}
+ resize();addEventListener('resize',resize);
+ setInterval(()=>{x.fillStyle='rgba(13,17,23,0.12)';x.fillRect(0,0,w,h2);x.font='14px monospace';
+  for(let i=0;i<cols;i++){x.fillStyle=Math.random()>0.975?'#7ee787':'rgba(88,166,255,0.55)';
+   x.fillText(chars[Math.floor(Math.random()*chars.length)],i*16,drops[i]*16);
+   if(drops[i]*16>h2&&Math.random()>0.976)drops[i]=0;drops[i]++;}},50);
+ const lines=['$ whoami','zihan_liu','> compiling career.cpp ...','[OK] Volvo Cars — Gothenburg','[OK] ACL 2026 paper published','> ./build --future','[OK] build succeeded ✓','$ █'];
+ const term=document.getElementById('bg-terminal');let li=0;
+ function typeLine(){if(li>=lines.length){setTimeout(()=>{term.innerHTML='';li=0;typeLine()},6000);return}
+  const div=document.createElement('div');term.appendChild(div);let i=0;const s=lines[li++];
+  const t=setInterval(()=>{div.textContent=s.slice(0,++i);if(i>=s.length){clearInterval(t);setTimeout(typeLine,s.startsWith('$')?500:350)}},28);}
+ typeLine();
+})();
+</script>
 </body>
 </html>
