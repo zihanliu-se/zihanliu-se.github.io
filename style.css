@@ -39,3 +39,7 @@ article p{margin:14px 0}
 .conf-logo.tesla{background:linear-gradient(135deg,#8b0000,#cc0000);font-size:14px}
 .conf-logo.uzh{background:linear-gradient(135deg,#0028a5,#0057b8)}
 .conf-logo.xmu{background:linear-gradient(135deg,#003da5,#0072ce)}
+
+.logo-box{flex:0 0 72px;height:64px;background:#fff;border-radius:12px;display:flex;align-items:center;justify-content:center;padding:8px}
+.logo-box img{max-width:100%;max-height:100%;object-fit:contain}
+@media(max-width:560px){.logo-box{flex-basis:60px;height:56px}}
