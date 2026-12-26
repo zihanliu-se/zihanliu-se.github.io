@@ -34,3 +34,8 @@ article p{margin:14px 0}
 .conf-logo.acl{background:linear-gradient(135deg,#1b4f9c,#2f80ed)}
 .conf-logo.ieee{background:linear-gradient(135deg,#00629b,#0096c7)}
 @media(max-width:560px){.conf-logo{flex-basis:52px;height:52px;font-size:15px}}
+
+.conf-logo.volvo{background:linear-gradient(135deg,#1c3d5a,#2e6da4);font-size:14px}
+.conf-logo.tesla{background:linear-gradient(135deg,#8b0000,#cc0000);font-size:14px}
+.conf-logo.uzh{background:linear-gradient(135deg,#0028a5,#0057b8)}
+.conf-logo.xmu{background:linear-gradient(135deg,#003da5,#0072ce)}
