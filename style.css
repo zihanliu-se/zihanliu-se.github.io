@@ -48,4 +48,4 @@ article p{margin:14px 0}
 
 @media(max-width:700px){}
 
-#bg-terminal{margin:18px auto 4px;max-width:420px;text-align:left;background:rgba(1,4,9,.82);border:1px solid #30363d;border-radius:10px;padding:12px 16px;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;line-height:1.75;color:#7ee787;height:176px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+#bg-terminal{margin:18px auto 4px;max-width:420px;text-align:left;background:rgba(1,4,9,.82);border:1px solid #30363d;border-radius:10px;padding:12px 16px;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;line-height:1.75;color:#7ee787;height:205px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.35)}
