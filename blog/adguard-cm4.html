@@ -1,31 +1,69 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Blocking 57% of My DNS Queries — Zihan Liu</title><link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<link rel="stylesheet" href="../style.css?v=16"></head>
-<body><article id="gate"><div class="gate-card">
-<div class="lock">🔒</div>
-<h1>This post is password protected</h1>
-<p>Enter the password to read it.</p>
-<input id="pw" type="password" placeholder="Password">
-<button id="go">Unlock</button>
-<p id="err" style="color:#f85149;min-height:18px"></p>
-<p><a class="back" href="../index.html">← Back to home</a></p>
-</div></article>
-<div id="content"></div>
-<script>
-const DATA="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";
-async function unlock(){
- const pw=document.getElementById('pw').value;
- try{
-  const raw=Uint8Array.from(atob(DATA),c=>c.charCodeAt(0));
-  const salt=raw.slice(0,16),iv=raw.slice(16,28),ct=raw.slice(28);
-  const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
-  const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:200000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);
-  const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv},key,ct);
-  document.getElementById('gate').remove();
-  document.getElementById('content').innerHTML=new TextDecoder().decode(pt);
- }catch(e){document.getElementById('err').textContent='Wrong password, try again';}
-}
-document.getElementById('go').onclick=unlock;
-document.getElementById('pw').addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
-</script></body></html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blocking 57% of My DNS Queries — Zihan Liu</title>
+<link rel="stylesheet" href="../style.css?v=16">
+</head>
+<body>
+<article>
+  <a class="back" href="../index.html">← Back</a>
+  <h1>Blocking 57% of My DNS Queries with a Raspberry Pi CM4</h1>
+  <p class="meta">2026-12-26</p>
+
+  <p>Tonight my Raspberry Pi Compute Module 4 got a new job: AdGuard Home,
+  a DNS-level ad and tracker blocker for my home network. Within two minutes
+  of switching my iPhone's DNS to the CM4, the dashboard showed 694 DNS
+  queries, 395 of them blocked — 57% of everything my phone asked for was
+  ads or trackers.</p>
+
+  <h2>How it works</h2>
+  <p>Every time a device opens a website, it first asks a DNS server to
+  translate the domain name into an IP address — like looking up a number in
+  a phone book. A single web page triggers dozens of lookups: the article,
+  images, ad networks, analytics scripts. AdGuard Home sits in the phone
+  book's chair. Normal domains get the real number; known ad and tracker
+  domains get a fake one (0.0.0.0), so they never load.</p>
+  <p>It only sees domain names, not page content, so it cannot block ads
+  served from the same domain as the content (first-party ads, YouTube
+  pre-rolls). Everything on a separate ad domain, though, is stopped before
+  it starts.</p>
+
+  <h2>The setup</h2>
+  <ul>
+    <li>Raspberry Pi CM4 (2 GB) on a Waveshare dual-Ethernet carrier,
+    already running my Emby media server</li>
+    <li>AdGuard Home in Docker, host networking, admin UI on port 8080</li>
+    <li>Three blocklists: AdGuard DNS filter, HaGeZi Multi PRO and
+    OISD Big — about 670,000 rules, auto-updated daily</li>
+    <li>Tailscale so I can reach the CM4 from anywhere</li>
+  </ul>
+
+  <h2>The gotchas</h2>
+  <p>My Huawei 5G router (Tele2 firmware) hides the custom DNS field, so
+  I could not point the whole home network at the CM4 through DHCP.
+  Instead I set the DNS manually on my iPhone: Wi-Fi settings, Configure
+  DNS, Manual, delete the router entries, add the CM4's address.</p>
+  <p>First attempt did nothing — the query log stayed empty. I blamed
+  iCloud Private Relay and turned it off, but the real culprit was simpler:
+  I had never actually changed the DNS entry; it still pointed at the
+  router. Once fixed, queries flooded in immediately. Lesson: check the
+  boring thing first.</p>
+
+  <h2>What got blocked</h2>
+  <p>Rubicon Project ad domains, Google ad services, Yahoo ads, and a
+  Taobao tracking endpoint my phone was quietly calling. These trackers
+  follow you across sites, stitch together a profile, and auction your
+  attention in the milliseconds while a page loads. Blocking them at DNS
+  level means they never even get asked.</p>
+
+  <h2>Next</h2>
+  <p>Bind the CM4 to a static IP in the router so its address never
+  changes, set the same DNS on my laptop, and maybe let AdGuard take over
+  DHCP so every device at home is covered automatically. The CM4 still has
+  RAM and a 4 TB drive to spare — NAS file sharing and monitoring are next
+  on the list.</p>
+</article>
+</body>
+</html>
