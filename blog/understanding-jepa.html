@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Understanding JEPA — Zihan Liu</title>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="stylesheet" href="../style.css?v=16">
+</head>
+<body>
+<article>
+  <a class="back" href="../index.html">← Back</a>
+  <h1>Understanding JEPA: Predict Meaning, Not Pixels</h1>
+  <p class="meta">2027-01-02 · Learning notes</p>
+
+  <p>JEPA stands for <strong>Joint Embedding Predictive Architecture</strong>.
+  It is Yann LeCun's proposal for how machines should learn a model of the
+  world. My one-sentence understanding: <strong>do not predict the raw
+  future; predict the representation of the future.</strong></p>
+
+  <h2>The problem with predicting pixels</h2>
+  <p>A generative model trained to predict the next frame of a video has to
+  spend capacity on everything: every leaf moving in the wind, every
+  reflection, every texture. Most of that detail is unpredictable and,
+  worse, irrelevant. If a ball rolls behind a wall, I do not need to know
+  the exact pixels of the wall to know the ball still exists and will come
+  out the other side. Humans predict at the level of objects, intentions
+  and physics — not pixels.</p>
+  <p>JEPA takes that seriously. Instead of reconstructing the input, it
+  learns an encoder that maps observations into a latent representation,
+  and a predictor that forecasts the representation of a future or masked
+  part from the representation of what is visible.</p>
+
+  <h2>How it works</h2>
+  <ul>
+    <li><strong>Context encoder</strong> turns the visible part of the input
+    (for example, the unmasked patches of an image) into a representation.</li>
+    <li><strong>Target encoder</strong> turns the missing part into its
+    representation. It is usually an exponential moving average (EMA) of
+    the context encoder, updated slowly, with gradients stopped.</li>
+    <li><strong>Predictor</strong> takes the context representation (plus
+    information about <em>where</em> or <em>when</em> the target is) and
+    predicts the target representation.</li>
+    <li>The loss is measured <strong>in representation space</strong>, not
+    in pixel space. The model is free to throw away detail that does not
+    help prediction.</li>
+  </ul>
+  <p>The obvious failure mode is collapse: if both encoders output a
+  constant, prediction is trivial and useless. The EMA target encoder,
+  stop-gradient, and architectural choices are there to prevent that
+  without needing negative samples like contrastive learning does.</p>
+
+  <h2>Where JEPA sits among self-supervised methods</h2>
+  <ul>
+    <li><strong>Generative</strong> (masked autoencoders, diffusion):
+    reconstruct the input. Powerful, but wastes capacity on irrelevant
+    detail.</li>
+    <li><strong>Contrastive</strong> (SimCLR, CLIP-style): pull matching
+    pairs together, push others apart. Needs careful negatives or large
+    batches, and the invariances are hand-designed through augmentation.</li>
+    <li><strong>JEPA</strong>: predict the embedding of another view, region
+    or future moment. The invariance is learned: whatever cannot be
+    predicted from context is allowed to disappear from the representation.</li>
+  </ul>
+
+  <h2>Concrete versions</h2>
+  <p><strong>I-JEPA</strong> applies the idea to images: predict the
+  representations of masked image blocks from the visible context. It
+  learns semantic features without hand-crafted augmentations.
+  <strong>V-JEPA</strong> extends it to video, masking parts of space and
+  time, which forces the model to learn motion and object permanence
+  rather than texture. Later versions add action conditioning, which is
+  where JEPA becomes a <em>world model</em>: given the current state
+  representation and a candidate action, predict the next state
+  representation, then plan by searching over actions in latent space.</p>
+
+  <h2>Why I find it convincing</h2>
+  <p>Planning in representation space is cheap and focused. A robot does
+  not need to imagine every pixel of the kitchen to decide whether pushing
+  a cup will knock it over; it needs a representation where "cup near
+  edge" and "push direction" are the variables that matter. JEPA is an
+  attempt to learn exactly that kind of representation from observation,
+  the way infants learn physics long before they learn language.</p>
+  <p>It also reframes what "understanding" means for a model: not the
+  ability to generate plausible detail, but the ability to predict the
+  consequences that matter and ignore the rest.</p>
+
+  <h2>Open questions I still have</h2>
+  <ul>
+    <li>How do we guarantee the representation keeps the information a
+    downstream task needs, if the model is free to discard whatever is
+    unpredictable?</li>
+    <li>Collapse prevention still feels like a bag of tricks (EMA,
+    stop-gradient, predictor asymmetry). Is there a cleaner principle?</li>
+    <li>For planning, prediction errors compound over long horizons in
+    latent space just as they do in pixel space. How far can latent
+    planning actually go?</li>
+    <li>Language models predict tokens, which are already a compressed,
+    semantic representation. Is JEPA mainly the answer for continuous
+    sensory input, while autoregression remains right for language?</li>
+  </ul>
+
+  <p>These are my current notes, not a finished opinion. I will update this
+  page as I read more.</p>
+</article>
+</body>
+</html>
